@@ -12,7 +12,7 @@ public class Main {
         System.out.println("Original String Is: " + originalString1 + " After Using StringBuilder: " + stringBuilder1);
 
         String originalString2 = "software engineer";
-        String[] breakAsAWords = originalString2.split(" ");
+        String[] breakAsAWords = originalString2.split("//s+");
         StringBuilder stringBuilder2 = new StringBuilder();
         for (String word : breakAsAWords) {
             if (!word.isEmpty()) {
@@ -26,7 +26,7 @@ public class Main {
 
         //Using for loop
         String originalString3 = "hello pakistan";
-        String[] breakAsAWords1 = originalString3.split(" ");
+        String[] breakAsAWords1 = originalString3.split("//s+");
         for (int i = 0; i < breakAsAWords1.length; i++) {
             breakAsAWords1[i] = breakAsAWords1[i].substring(0, 1).toUpperCase() + breakAsAWords1[i].substring(1);
         }
