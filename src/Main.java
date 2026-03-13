@@ -1,9 +1,8 @@
 public class Main {
-
     public static void main(String[] args) {
 
-        Employee employee = new Employee("IK", 74, "Male", 1, "Pakistan");
+        Person emp = new Employee("Robert", 25, "Male", 50000);
 
-        employee.displayDetails();
+        emp.displayDetails();
     }
 }

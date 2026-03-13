@@ -1,26 +1,10 @@
-public abstract class Person {
+public interface Person {
 
-    private String name;
-    private int age;
-    private String gender;
+    String getName();
 
-    public Person(String name, int age, String gender) {
-        this.name = name;
-        this.age = age;
-        this.gender = gender;
-    }
+    int getAge();
 
-    public String getName() {
-        return name;
-    }
+    String getGender();
 
-    public int getAge() {
-        return age;
-    }
-
-    public String getGender() {
-        return gender;
-    }
-
-    public abstract void displayDetails();
+    void displayDetails();
 }
