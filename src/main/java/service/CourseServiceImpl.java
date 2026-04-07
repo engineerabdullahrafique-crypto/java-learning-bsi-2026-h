@@ -1,5 +1,7 @@
 package service;
 
+import dal.CourseDaoImpl;
+import dao.CourseDao;
 import dto.CourseBasicDto;
 import entity.Course;
 
@@ -13,12 +15,12 @@ public class CourseServiceImpl implements CourseService {
     public void addCourse(CourseBasicDto courseBasicDto) {
         Course course = new Course();
         course.setName(courseBasicDto.getName());
-        courseDao.insertCourse();
+        courseDao.insertCourse(course);
     }
 
     @Override
     public CourseBasicDto showCourseById(int id) {
-        Course course = courseDao.findById();
+        Course course = courseDao.findById(id);
         CourseBasicDto courseBasicDto = new CourseBasicDto();
         courseBasicDto.setId(course.getId());
         courseBasicDto.setName(course.getName());

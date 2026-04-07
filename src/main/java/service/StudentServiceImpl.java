@@ -1,5 +1,9 @@
 package service;
 
+import dal.CourseDaoImpl;
+import dal.StudentDaoImpl;
+import dao.CourseDao;
+import dao.StudentDao;
 import dto.CourseBasicDto;
 import dto.StudentBasicDto;
 import dto.StudentWithCoursesDto;
@@ -10,8 +14,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class StudentServiceImpl implements StudentService {
-    private StudentDao studentDao = StudentDaoImpl();
-    private CourseDao courseDao = CourseDaoImpl();
+    private StudentDao studentDao = new StudentDaoImpl();
+    private CourseDao courseDao = new CourseDaoImpl();
 
     @Override
     public void addStudent(StudentBasicDto studentBasicDto) {
@@ -60,7 +64,7 @@ public class StudentServiceImpl implements StudentService {
         }
         course.setStudentList(courseStudents);
 
-        studentDao.enrolledInCourse(studentId, courseId);
+//        studentDao.enrolledInCourse(studentId, courseId);
 
     }
 
