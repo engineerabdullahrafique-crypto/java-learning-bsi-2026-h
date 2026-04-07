@@ -1,11 +1,19 @@
 package entity;
 
+import jakarta.persistence.*;
+
 import java.util.List;
 
+@Entity
+@Table(name = "course")
 public class Course {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
     private String name;
+    @ManyToMany(mappedBy = "courseList")
     private List<Student> studentList;
+    @ManyToMany(mappedBy = "courseList")
     private List<Teacher> teacherList;
 
     public Course() {

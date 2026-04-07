@@ -22,6 +22,7 @@ public class StudentDaoImpl implements StudentDao {
     public Student findById(int id) {
         Session session = HibernateDB.getSession();
         Student student = session.find(Student.class, id);
+        student.getCourseList().size();
         session.close();
         return student;
     }

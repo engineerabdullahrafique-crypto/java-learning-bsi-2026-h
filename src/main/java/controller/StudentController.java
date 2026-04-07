@@ -1,9 +1,12 @@
 package controller;
 
+import dto.CourseBasicDto;
 import dto.StudentBasicDto;
+import dto.StudentWithCoursesDto;
 import service.StudentService;
 import service.StudentServiceImpl;
 
+import java.util.List;
 import java.util.Scanner;
 
 public class StudentController {
@@ -37,7 +40,14 @@ public class StudentController {
     public void viewStudentCourses() {
         System.out.println("Enter Student Id: ");
         int id = scanner.nextInt();
-        studentService.viewStudentWithCourses(id);
+        StudentWithCoursesDto studentBasicDto = studentService.viewStudentWithCourses(id);
+        System.out.println(studentBasicDto.getId());
+        System.out.println("Student Name: "+ studentBasicDto.getName());
+        List<CourseBasicDto> courseBasicDtoList = studentBasicDto.getCourseDtoList();
+        for(CourseBasicDto courseBasicDto: courseBasicDtoList){
+            System.out.println("Course Id: " + courseBasicDto.getId());
+            System.out.println("Course Name: "+ courseBasicDto.getName());
+        }
     }
 
 }

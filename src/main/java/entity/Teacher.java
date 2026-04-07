@@ -1,16 +1,30 @@
 package entity;
 
+import jakarta.persistence.*;
+
 import java.util.List;
 
+@Entity
+@Table(name = "teacher")
 public class Teacher {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
     private String name;
     private int age;
     private String gender;
+    @ManyToMany(mappedBy = "teachersList")
     private List<Student> studentList;
+    @ManyToMany
+    @JoinTable(
+            name = "teacher_course",
+            joinColumns = @JoinColumn(name = "teacher_id"),
+            inverseJoinColumns = @JoinColumn(name = "course_id")
+    )
     private List<Course> courseList;
 
-    public Teacher(){}
+    public Teacher() {
+    }
 
     public Teacher(String name, int age, String gender, List<Student> studentList, List<Course> courseList) {
         this.name = name;
