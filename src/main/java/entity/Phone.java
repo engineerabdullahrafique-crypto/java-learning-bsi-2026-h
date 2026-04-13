@@ -15,14 +15,14 @@ public class Phone extends Product {
     public Phone() {
     }
 
-    public Phone(String productId, String name, Integer quantity, Integer warranty, String productType, Double screenSize, Integer batteryCapacity, Integer cameraMP) {
-        super(productId, name, quantity, warranty, productType);
+    public Phone(String productId, String name, Integer quantity, Integer warranty, String productType, String productBrand, Double screenSize, Integer batteryCapacity, Integer cameraMP) {
+        super(productId, name, quantity, warranty, productType, productBrand);
         this.screenSize = screenSize;
         this.batteryCapacity = batteryCapacity;
         this.cameraMP = cameraMP;
     }
 
-    public Double getScreenSize() {
+    public Double getScreenSize(Double screenSize) {
         return screenSize;
     }
 

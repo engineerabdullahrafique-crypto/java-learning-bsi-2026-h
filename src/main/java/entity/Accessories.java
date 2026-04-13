@@ -16,8 +16,8 @@ public class Accessories extends Product {
     public Accessories() {
     }
 
-    public Accessories(String productId, String name, Integer quantity, Integer warranty, String productType, String connectorType, Integer portCount, String compatibleWith) {
-        super(productId, name, quantity, warranty, productType);
+    public Accessories(String productId, String name, Integer quantity, Integer warranty, String productType, String productBrand, String connectorType, Integer portCount, String compatibleWith) {
+        super(productId, name, quantity, warranty, productType, productBrand);
         this.connectorType = connectorType;
         this.portCount = portCount;
         this.compatibleWith = compatibleWith;

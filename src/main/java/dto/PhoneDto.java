@@ -4,25 +4,24 @@ public class PhoneDto {
     private Double screenSize;
     private Integer batteryCapacity;
     private Integer cameraMP;
-
-    private String productId;
-    private String name;
-    private Integer quantity;
-    private Integer warranty;
-    private String productType;
+    private ProductDto productDto;
 
     public PhoneDto() {
     }
 
-    public PhoneDto(Double screenSize, Integer batteryCapacity, Integer cameraMP, String productId, String name, Integer quantity, Integer warranty, String productType) {
+    public PhoneDto(Double screenSize, Integer batteryCapacity, Integer cameraMP, ProductDto productDto) {
         this.screenSize = screenSize;
         this.batteryCapacity = batteryCapacity;
         this.cameraMP = cameraMP;
-        this.productId = productId;
-        this.name = name;
-        this.quantity = quantity;
-        this.warranty = warranty;
-        this.productType = productType;
+        this.productDto = productDto;
+    }
+
+    public ProductDto getProductDto() {
+        return productDto;
+    }
+
+    public void setProductDto(ProductDto productDto) {
+        this.productDto = productDto;
     }
 
     public Double getScreenSize() {
@@ -49,57 +48,12 @@ public class PhoneDto {
         this.cameraMP = cameraMP;
     }
 
-    public String getProductId() {
-        return productId;
-    }
-
-    public void setProductId(String productId) {
-        this.productId = productId;
-    }
-
-    public String getName() {
-        return name;
-    }
-
-    public void setName(String name) {
-        this.name = name;
-    }
-
-    public Integer getQuantity() {
-        return quantity;
-    }
-
-    public void setQuantity(Integer quantity) {
-        this.quantity = quantity;
-    }
-
-    public Integer getWarranty() {
-        return warranty;
-    }
-
-    public void setWarranty(Integer warranty) {
-        this.warranty = warranty;
-    }
-
-    public String getProductType() {
-        return productType;
-    }
-
-    public void setProductType(String productType) {
-        this.productType = productType;
-    }
-
     @Override
     public String toString() {
         return "PhoneDto{" +
                 "screenSize=" + screenSize +
                 ", batteryCapacity=" + batteryCapacity +
                 ", cameraMP=" + cameraMP +
-                ", productId='" + productId + '\'' +
-                ", name='" + name + '\'' +
-                ", quantity=" + quantity +
-                ", warranty=" + warranty +
-                ", productType='" + productType + '\'' +
                 '}';
     }
 }

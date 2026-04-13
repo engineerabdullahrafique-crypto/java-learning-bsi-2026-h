@@ -4,25 +4,16 @@ public class LaptopDto {
     private Double screenSize;
     private String processor;
     private String ramAndStorage;
-
-    private String productId;
-    private String name;
-    private Integer quantity;
-    private Integer warranty;
-    private String productType;
+    private ProductDto productDto;
 
     public LaptopDto() {
     }
 
-    public LaptopDto(Double screenSize, String processor, String ramAndStorage, String productId, String name, Integer quantity, Integer warranty, String productType) {
+    public LaptopDto(Double screenSize, String processor, String ramAndStorage, ProductDto productDto) {
         this.screenSize = screenSize;
         this.processor = processor;
         this.ramAndStorage = ramAndStorage;
-        this.productId = productId;
-        this.name = name;
-        this.quantity = quantity;
-        this.warranty = warranty;
-        this.productType = productType;
+        this.productDto = productDto;
     }
 
     public Double getScreenSize() {
@@ -49,44 +40,12 @@ public class LaptopDto {
         this.ramAndStorage = ramAndStorage;
     }
 
-    public String getProductId() {
-        return productId;
+    public ProductDto getProductDto() {
+        return productDto;
     }
 
-    public void setProductId(String productId) {
-        this.productId = productId;
-    }
-
-    public String getName() {
-        return name;
-    }
-
-    public void setName(String name) {
-        this.name = name;
-    }
-
-    public Integer getQuantity() {
-        return quantity;
-    }
-
-    public void setQuantity(Integer quantity) {
-        this.quantity = quantity;
-    }
-
-    public Integer getWarranty() {
-        return warranty;
-    }
-
-    public void setWarranty(Integer warranty) {
-        this.warranty = warranty;
-    }
-
-    public String getProductType() {
-        return productType;
-    }
-
-    public void setProductType(String productType) {
-        this.productType = productType;
+    public void setProductDto(ProductDto productDto) {
+        this.productDto = productDto;
     }
 
     @Override
@@ -95,11 +54,6 @@ public class LaptopDto {
                 "screenSize=" + screenSize +
                 ", processor='" + processor + '\'' +
                 ", ramAndStorage='" + ramAndStorage + '\'' +
-                ", productId='" + productId + '\'' +
-                ", name='" + name + '\'' +
-                ", quantity=" + quantity +
-                ", warranty=" + warranty +
-                ", productType='" + productType + '\'' +
                 '}';
     }
 }

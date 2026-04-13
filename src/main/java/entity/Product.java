@@ -13,15 +13,17 @@ public abstract class Product {
     private Integer quantity;
     private Integer warranty;
     private String productType;
+    private String productBrand;
 
     public Product(){}
 
-    public Product(String productId, String name, Integer quantity, Integer warranty, String productType) {
+    public Product(String productId, String name, Integer quantity, Integer warranty, String productType, String productBrand) {
         this.productId = productId;
         this.name = name;
         this.quantity = quantity;
         this.warranty = warranty;
         this.productType = productType;
+        this.productBrand = productBrand;
     }
 
     public String getProductId() {
@@ -64,6 +66,14 @@ public abstract class Product {
         this.productType = productType;
     }
 
+    public String getProductBrand() {
+        return productBrand;
+    }
+
+    public void setProductBrand(String productBrand) {
+        this.productBrand = productBrand;
+    }
+
     @Override
     public String toString() {
         return "Product{" +
@@ -72,6 +82,7 @@ public abstract class Product {
                 ", quantity=" + quantity +
                 ", warranty=" + warranty +
                 ", productType='" + productType + '\'' +
+                ", productBrand='" + productBrand + '\'' +
                 '}';
     }
 }

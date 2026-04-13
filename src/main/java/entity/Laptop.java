@@ -13,7 +13,8 @@ public class Laptop extends Product {
     private String processor;
     private String ramAndStorage;
 
-    public Laptop() {}
+    public Laptop() {
+    }
 
     public Laptop(Double screenSize, String processor, String ramAndStorage) {
         this.screenSize = screenSize;
@@ -21,15 +22,15 @@ public class Laptop extends Product {
         this.ramAndStorage = ramAndStorage;
     }
 
-    public Laptop(String productId, String name, Integer quantity, Integer warranty, String productType, Double screenSize, String processor, String ramAndStorage) {
-        super(productId, name, quantity, warranty, productType);
+    public Laptop(String productId, String name, Integer quantity, Integer warranty, String productType, String productBrand, Double screenSize, String processor, String ramAndStorage) {
+        super(productId, name, quantity, warranty, productType, productBrand);
         this.screenSize = screenSize;
         this.processor = processor;
         this.ramAndStorage = ramAndStorage;
     }
 
-    public Double getScreenSize() {
-        return screenSize;
+    public Double getScreenSize(Double screenSize) {
+        return this.screenSize;
     }
 
     public void setScreenSize(Double screenSize) {
