@@ -1,11 +1,20 @@
 package entity;
 
-public class Accessories extends Product{
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.PrimaryKeyJoinColumn;
+import jakarta.persistence.Table;
+
+@Entity
+@Table(name = "accessories")
+@PrimaryKeyJoinColumn(name = "productId")
+public class Accessories extends Product {
     private String connectorType;
     private Integer portCount;
     private String compatibleWith;
 
-    public Accessories(){}
+    public Accessories() {
+    }
 
     public Accessories(String productId, String name, Integer quantity, Integer warranty, String productType, String connectorType, Integer portCount, String compatibleWith) {
         super(productId, name, quantity, warranty, productType);

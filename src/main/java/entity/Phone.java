@@ -1,5 +1,12 @@
 package entity;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.PrimaryKeyJoinColumn;
+import jakarta.persistence.Table;
+
+@Entity
+@Table(name = "phones")
+@PrimaryKeyJoinColumn(name = "productId")
 public class Phone extends Product {
     private Double screenSize;
     private Integer batteryCapacity;

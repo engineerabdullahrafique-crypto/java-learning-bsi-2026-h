@@ -1,6 +1,13 @@
 package entity;
 
+
+import jakarta.persistence.*;
+
+@Entity
+@Table(name = "products")
+@Inheritance(strategy = InheritanceType.JOINED)
 public abstract class Product {
+    @Id
     private String productId;
     private String name;
     private Integer quantity;
