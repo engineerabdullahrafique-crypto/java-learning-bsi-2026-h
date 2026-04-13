@@ -1,0 +1,50 @@
+package entity;
+
+public class Phone extends Product {
+    private Double screenSize;
+    private Integer batteryCapacity;
+    private Integer cameraMP;
+
+    public Phone() {
+    }
+
+    public Phone(String productId, String name, Integer quantity, Integer warranty, String productType, Double screenSize, Integer batteryCapacity, Integer cameraMP) {
+        super(productId, name, quantity, warranty, productType);
+        this.screenSize = screenSize;
+        this.batteryCapacity = batteryCapacity;
+        this.cameraMP = cameraMP;
+    }
+
+    public Double getScreenSize() {
+        return screenSize;
+    }
+
+    public void setScreenSize(Double screenSize) {
+        this.screenSize = screenSize;
+    }
+
+    public Integer getBatteryCapacity() {
+        return batteryCapacity;
+    }
+
+    public void setBatteryCapacity(Integer batteryCapacity) {
+        this.batteryCapacity = batteryCapacity;
+    }
+
+    public Integer getCameraMP() {
+        return cameraMP;
+    }
+
+    public void setCameraMP(Integer cameraMP) {
+        this.cameraMP = cameraMP;
+    }
+
+    @Override
+    public String toString() {
+        return "Phone{" +
+                "screenSize=" + screenSize +
+                ", batteryCapacity=" + batteryCapacity +
+                ", cameraMP=" + cameraMP +
+                '}';
+    }
+}
