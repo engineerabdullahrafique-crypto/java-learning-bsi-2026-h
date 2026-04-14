@@ -1,5 +1,7 @@
 package service;
 
+import dal.ProductDaoImpl;
+import dao.ProductDao;
 import dto.ProductDto;
 import entity.Product;
 
@@ -49,7 +51,7 @@ public class ProductServiceImpl implements ProductService {
             System.out.println("Product Not Found With This " + id + " ID");
             return;
         }
-        productDao.delete(id);
+        productDao.deleteById(id);
         System.out.println("Product deleted Successfully");
     }
 }

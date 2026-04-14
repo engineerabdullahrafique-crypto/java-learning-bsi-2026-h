@@ -1,5 +1,7 @@
 package service;
 
+import dal.LaptopDaoImpl;
+import dao.LaptopDao;
 import dto.LaptopDto;
 import dto.ProductDto;
 import entity.Laptop;

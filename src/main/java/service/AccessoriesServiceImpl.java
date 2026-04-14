@@ -1,12 +1,14 @@
 package service;
 
+import dal.AccessoriesDaoImpl;
+import dao.AccessoriesDao;
 import dto.AccessoriesDto;
 import dto.ProductDto;
 import entity.Accessories;
 
 public class AccessoriesServiceImpl implements AccessoriesService {
     private ProductService productService = new ProductServiceImpl();
-    private AccessoriesDao accessoriesDao = new AccessoriesDao();
+    private AccessoriesDao accessoriesDao = new AccessoriesDaoImpl();
 
     @Override
     public void add(AccessoriesDto accessoriesDto) {

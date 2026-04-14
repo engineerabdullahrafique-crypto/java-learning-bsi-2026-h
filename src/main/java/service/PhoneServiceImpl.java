@@ -1,11 +1,13 @@
 package service;
 
+import dal.PhoneDaoImpl;
+import dao.PhoneDao;
 import dto.PhoneDto;
 import dto.ProductDto;
 import entity.Phone;
 
 public class PhoneServiceImpl implements PhoneService{
-    private PhoneDao phoneDao = new PhoneDao();
+    private PhoneDao phoneDao = new PhoneDaoImpl();
     private ProductService productService = new ProductServiceImpl();
 
     @Override
@@ -44,6 +46,6 @@ public class PhoneServiceImpl implements PhoneService{
         phone.setBatteryCapacity(phoneDto.getBatteryCapacity());
         phone.setCameraMP(phoneDto.getCameraMP());
         phone.setScreenSize(phoneDto.getScreenSize());
-        phoneDao.update(phoneDto);
+        phoneDao.update(phone);
     }
 }
