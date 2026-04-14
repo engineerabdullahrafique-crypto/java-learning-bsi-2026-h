@@ -17,7 +17,7 @@ public class PhoneController {
     private ProductService productService = new ProductServiceImpl();
     private Scanner scanner = new Scanner(System.in);
 
-    public void add() {
+    public void addPhone() {
 
         PhoneDto phoneDto = new PhoneDto();
         String id;
@@ -52,7 +52,7 @@ public class PhoneController {
         phoneService.add(phoneDto);
     }
 
-    public void updateLaptop() {
+    public void updatePhone() {
 
         Long id = NumberInputValidation.getValidLong("Enter Product ID to update: ");
         ProductDto existing = productService.searchById(id);

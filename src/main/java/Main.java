@@ -1,5 +1,3 @@
-package main;
-
 import controller.AccessoriesController;
 import controller.LaptopController;
 import controller.PhoneController;
@@ -56,7 +54,8 @@ public class Main {
             System.out.println("2. Update Laptop");
             System.out.println("3. Delete Laptop");
             System.out.println("4. Search Laptop by ID");
-            System.out.println("5. Back");
+            System.out.println("5. Search Laptop by Name");
+            System.out.println("6. Back");
 
             int choice = Integer.parseInt(scanner.nextLine());
 
@@ -68,12 +67,15 @@ public class Main {
                     laptopController.updateLaptop();
                     break;
                 case 3:
-                     laptopController.deleteLaptop();
+                    laptopController.deleteLaptop();
                     break;
                 case 4:
-                     laptopController.searchById();
+                    laptopController.searchLaptopById();
                     break;
                 case 5:
+                    laptopController.searchLaptopByName();
+                    break;
+                case 6:
                     return;
                 default:
                     System.out.println("Invalid choice!");
@@ -88,24 +90,28 @@ public class Main {
             System.out.println("2. Update Phone");
             System.out.println("3. Delete Phone");
             System.out.println("4. Search Phone by ID");
-            System.out.println("5. Back");
+            System.out.println("5. Search Phone by Name");
+            System.out.println("6. Back");
 
             int choice = Integer.parseInt(scanner.nextLine());
 
             switch (choice) {
                 case 1:
-                    phoneController.add();
+                    phoneController.addPhone();
                     break;
                 case 2:
-                    phoneController.updateLaptop(); // rename later
+                    phoneController.updatePhone();
                     break;
                 case 3:
-                    // phoneController.delete();
+                    phoneController.deletePhone();
                     break;
                 case 4:
-                    // phoneController.searchById();
+                    phoneController.searchPhoneById();
                     break;
                 case 5:
+                    phoneController.searchPhoneByName();
+                    break;
+                case 6:
                     return;
                 default:
                     System.out.println("Invalid choice!");
@@ -120,24 +126,28 @@ public class Main {
             System.out.println("2. Update Accessory");
             System.out.println("3. Delete Accessory");
             System.out.println("4. Search Accessory by ID");
-            System.out.println("5. Back");
+            System.out.println("5. Search Accessory by Name");
+            System.out.println("6. Back");
 
             int choice = Integer.parseInt(scanner.nextLine());
 
             switch (choice) {
                 case 1:
-                    accessoriesController.addLaptop(); // rename later
+                    accessoriesController.addAccessory();
                     break;
                 case 2:
-                    accessoriesController.updateLaptop(); // rename later
+                    accessoriesController.updateAccessory();
                     break;
                 case 3:
-                    // accessoriesController.delete();
+                    accessoriesController.deleteAccessory();
                     break;
                 case 4:
-                    // accessoriesController.searchById();
+                    accessoriesController.searchAccessoryById();
                     break;
                 case 5:
+                    accessoriesController.searchAccessoryByName();
+                    break;
+                case 6:
                     return;
                 default:
                     System.out.println("Invalid choice!");

@@ -15,7 +15,7 @@ public class AccessoriesController {
     private ProductService productService = new ProductServiceImpl();
     private Scanner scanner = new Scanner(System.in);
 
-    public void addLaptop() {
+    public void addAccessory() {
 
         AccessoriesDto accessoriesDto = new AccessoriesDto();
         String id;
@@ -51,7 +51,7 @@ public class AccessoriesController {
         accessoriesService.add(accessoriesDto);
     }
 
-    public void updateLaptop() {
+    public void updateAccessory() {
 
         Long id = NumberInputValidation.getValidLong("Enter ID to update the product: ");
         ProductDto existing = productService.searchById(id);
@@ -107,7 +107,7 @@ public class AccessoriesController {
 
     }
 
-    public void deleteLaptop() {
+    public void deleteAccessory() {
 
         System.out.print("Enter Product ID to delete: ");
         Long id = NumberInputValidation.getValidLong("Enter Product ID: ");
