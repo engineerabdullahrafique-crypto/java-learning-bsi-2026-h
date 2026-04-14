@@ -29,7 +29,7 @@ public class AccessoriesController {
             }
         }
 
-        accessoriesDto.getProductDto().setProductId(scanner.nextLine());
+        accessoriesDto.getProductDto().setProductId(id);
         System.out.println("Enter Product Name");
         accessoriesDto.getProductDto().setName(scanner.nextLine());
         Integer quantity = NumberInputValidation.getValidInteger("Enter Product Quantity: ");
@@ -38,7 +38,7 @@ public class AccessoriesController {
         accessoriesDto.getProductDto().setWarranty(warranty);
         System.out.println("Enter product brand: ");
         String productBrand = scanner.nextLine();
-        accessoriesDto.getProductDto().setProductType(productBrand);
+        accessoriesDto.getProductDto().setProductBrand(productBrand);
         accessoriesDto.getProductDto().setProductType("Accessory");
         System.out.println("Enter Accessory Connector Type (e.g. USB-C): ");
         String connectorType = scanner.nextLine();
@@ -109,7 +109,6 @@ public class AccessoriesController {
 
     public void deleteAccessory() {
 
-        System.out.print("Enter Product ID to delete: ");
         Long id = NumberInputValidation.getValidLong("Enter Product ID: ");
         ProductDto existing = productService.searchById(id);
         if (existing == null) {

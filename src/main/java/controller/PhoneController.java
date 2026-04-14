@@ -31,7 +31,7 @@ public class PhoneController {
             }
         }
 
-        phoneDto.getProductDto().setProductId(scanner.nextLine());
+        phoneDto.getProductDto().setProductId(id);
         System.out.println("Enter Product Name");
         phoneDto.getProductDto().setName(scanner.nextLine());
         Integer quantity = NumberInputValidation.getValidInteger("Enter Product Quantity: ");
@@ -40,7 +40,7 @@ public class PhoneController {
         phoneDto.getProductDto().setWarranty(warranty);
         System.out.println("Enter product brand: ");
         String productBrand = scanner.nextLine();
-        phoneDto.getProductDto().setProductType(productBrand);
+        phoneDto.getProductDto().setProductBrand(productBrand);
         phoneDto.getProductDto().setProductType("PHONE");
         double screenSize = NumberInputValidation.getValidDouble("Enter Screen Size: ");
         phoneDto.setScreenSize(screenSize);
@@ -107,8 +107,7 @@ public class PhoneController {
     }
 
     public void deletePhone() {
-
-        System.out.print("Enter Product ID to delete: ");
+        
         Long id = NumberInputValidation.getValidLong("Enter Product ID: ");
         ProductDto existing = productService.searchById(id);
         if (existing == null) {

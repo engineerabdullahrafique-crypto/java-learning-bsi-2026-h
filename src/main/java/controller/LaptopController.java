@@ -31,7 +31,7 @@ public class LaptopController {
             }
         }
 
-        laptopDto.getProductDto().setProductId(scanner.nextLine());
+        laptopDto.getProductDto().setProductId(id);
         System.out.println("Enter Product Name");
         laptopDto.getProductDto().setName(scanner.nextLine());
         Integer quantity = NumberInputValidation.getValidInteger("Enter Product Quantity: ");
@@ -40,7 +40,7 @@ public class LaptopController {
         laptopDto.getProductDto().setWarranty(warranty);
         System.out.println("Enter product brand: ");
         String productBrand = scanner.nextLine();
-        laptopDto.getProductDto().setProductType(productBrand);
+        laptopDto.getProductDto().setProductBrand(productBrand);
         laptopDto.getProductDto().setProductType("LAPTOP");
         System.out.println("Enter Laptop Processor Specs (e.g. intel i5-3402): ");
         String prcoessor = scanner.nextLine();
@@ -112,7 +112,6 @@ public class LaptopController {
 
     public void deleteLaptop() {
 
-        System.out.print("Enter Product ID to delete: ");
         Long id = NumberInputValidation.getValidLong("Enter Product ID: ");
         ProductDto existing = productService.searchById(id);
         if (existing == null) {

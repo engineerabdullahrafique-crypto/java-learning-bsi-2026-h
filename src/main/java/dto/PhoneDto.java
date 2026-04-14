@@ -4,7 +4,7 @@ public class PhoneDto {
     private Double screenSize;
     private Integer batteryCapacity;
     private Integer cameraMP;
-    private ProductDto productDto;
+    private ProductDto productDto = new ProductDto();;
 
     public PhoneDto() {
     }

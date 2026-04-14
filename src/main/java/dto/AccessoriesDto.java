@@ -4,7 +4,7 @@ public class AccessoriesDto {
     private String connectorType;
     private Integer portCount;
     private String compatibleWith;
-    private ProductDto productDto;
+    private ProductDto productDto = new ProductDto();;
 
     public AccessoriesDto() {}
 

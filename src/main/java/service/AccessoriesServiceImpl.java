@@ -25,7 +25,7 @@ public class AccessoriesServiceImpl implements AccessoriesService {
     }
 
     @Override
-    public void update(String id, AccessoriesDto accessoriesDto) {
+    public void update(Long id, AccessoriesDto accessoriesDto) {
         ProductDto check = productService.searchById(id);
         if (check == null) {
             System.out.println("No product found with this id: " + id);

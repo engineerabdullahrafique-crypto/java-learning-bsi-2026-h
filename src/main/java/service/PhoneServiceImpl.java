@@ -28,7 +28,7 @@ public class PhoneServiceImpl implements PhoneService{
     }
 
     @Override
-    public void update(String id, PhoneDto phoneDto) {
+    public void update(Long id, PhoneDto phoneDto) {
         ProductDto check = productService.searchById(id);
         if (check == null) {
             System.out.println("No product found with this Id: " + id);
