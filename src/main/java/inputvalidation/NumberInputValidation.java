@@ -47,4 +47,18 @@ public class NumberInputValidation {
         }
     }
 
+    public static double getValidDouble(String message) {
+        while (true) {
+            System.out.print(message);
+            try {
+                double value = scanner.nextDouble();
+                scanner.nextLine(); // consume leftover newline
+                return value;
+            } catch (Exception e) {
+                System.out.println("Invalid input! Please enter a valid decimal number.");
+                scanner.nextLine(); // clear invalid input
+            }
+        }
+    }
+
 }

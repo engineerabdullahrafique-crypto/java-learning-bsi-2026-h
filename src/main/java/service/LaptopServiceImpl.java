@@ -5,7 +5,6 @@ import dao.LaptopDao;
 import dto.LaptopDto;
 import dto.ProductDto;
 import entity.Laptop;
-import entity.Product;
 
 public class LaptopServiceImpl implements LaptopService {
     private LaptopDao laptopDao = new LaptopDaoImpl();
@@ -29,7 +28,7 @@ public class LaptopServiceImpl implements LaptopService {
     }
 
     @Override
-    public void update(String id, LaptopDto laptopDto) {
+    public void update(Long id, LaptopDto laptopDto) {
         ProductDto check = productService.searchById(id);
         if (check == null) {
             System.out.println("No product found with this Id: " + id);
@@ -49,6 +48,5 @@ public class LaptopServiceImpl implements LaptopService {
         laptopDao.update(laptop);
 
     }
-
 
 }

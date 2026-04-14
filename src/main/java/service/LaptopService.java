@@ -5,5 +5,5 @@ import dto.LaptopDto;
 public interface LaptopService {
 
     void add(LaptopDto laptopDto);
-    void update(String id, LaptopDto laptopDto);
+    void update(Long id, LaptopDto laptopDto);
 }

@@ -6,6 +6,8 @@ public class AccessoriesDto {
     private String compatibleWith;
     private ProductDto productDto;
 
+    public AccessoriesDto() {}
+
     public AccessoriesDto(String connectorType, Integer portCount, String compatibleWith, ProductDto productDto) {
         this.connectorType = connectorType;
         this.portCount = portCount;
