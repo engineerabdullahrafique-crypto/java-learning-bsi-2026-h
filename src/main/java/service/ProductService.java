@@ -3,11 +3,16 @@ package service;
 import dto.ProductDto;
 import entity.Product;
 
+import java.util.List;
+
 public interface ProductService {
 
-    ProductDto searchById(String id);
+    ProductDto searchById(Long id);
 
-    ProductDto searchByName(String productName);
+    List<ProductDto> searchByName(String productName);
 
-    void removeById(String id);
+    void removeById(Long id);
+
+    ProductDto searchByProductId(String id);
+
 }

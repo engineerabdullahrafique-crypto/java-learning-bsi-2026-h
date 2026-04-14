@@ -2,11 +2,16 @@ package dao;
 
 import entity.Product;
 
+import java.util.List;
+
 public interface ProductDao {
 
-    Product findById(String id);
+    Product findById(Long id);
 
-    Product findByName(String name);
+    List<Product> findByName(String name);
 
-    void deleteById(String id);
+    void deleteById(Long id);
+
+    Product findByProductId(String id);
+
 }

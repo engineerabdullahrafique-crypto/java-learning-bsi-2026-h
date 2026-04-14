@@ -1,15 +1,19 @@
 package entity;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.PrimaryKeyJoinColumn;
 import jakarta.persistence.Table;
 
 @Entity
 @Table(name = "phones")
-@PrimaryKeyJoinColumn(name = "productId")
+@PrimaryKeyJoinColumn(name = "id")
 public class Phone extends Product {
+    @Column(name = "screen_size")
     private Double screenSize;
+    @Column(name = "battery_capacity")
     private Integer batteryCapacity;
+    @Column(name = "camera_pixels")
     private Integer cameraMP;
 
     public Phone() {
@@ -22,7 +26,7 @@ public class Phone extends Product {
         this.cameraMP = cameraMP;
     }
 
-    public Double getScreenSize(Double screenSize) {
+    public Double getScreenSize() {
         return screenSize;
     }
 

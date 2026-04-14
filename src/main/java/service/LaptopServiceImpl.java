@@ -44,9 +44,11 @@ public class LaptopServiceImpl implements LaptopService {
 
         laptop.setProcessor(laptopDto.getProcessor());
         laptop.setRamAndStorage(laptopDto.getRamAndStorage());
-        laptop.getScreenSize(laptopDto.getScreenSize());
+        laptop.setScreenSize(laptopDto.getScreenSize());
 
         laptopDao.update(laptop);
 
     }
+
+
 }

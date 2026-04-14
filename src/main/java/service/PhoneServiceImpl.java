@@ -20,7 +20,7 @@ public class PhoneServiceImpl implements PhoneService{
         phone.setWarranty(phoneDto.getProductDto().getWarranty());
         phone.setCameraMP(phoneDto.getCameraMP());
         phone.setBatteryCapacity(phoneDto.getBatteryCapacity());
-        phone.getScreenSize(phoneDto.getScreenSize());
+        phone.setScreenSize(phoneDto.getScreenSize());
         phone.setBatteryCapacity(phoneDto.getBatteryCapacity());
         phone.setCameraMP(phoneDto.getCameraMP());
         phone.setScreenSize(phoneDto.getScreenSize());
@@ -42,7 +42,7 @@ public class PhoneServiceImpl implements PhoneService{
         phone.setWarranty(phoneDto.getProductDto().getWarranty());
         phone.setCameraMP(phoneDto.getCameraMP());
         phone.setBatteryCapacity(phoneDto.getBatteryCapacity());
-        phone.getScreenSize(phoneDto.getScreenSize());
+        phone.setScreenSize(phoneDto.getScreenSize());
         phone.setBatteryCapacity(phoneDto.getBatteryCapacity());
         phone.setCameraMP(phoneDto.getCameraMP());
         phone.setScreenSize(phoneDto.getScreenSize());

@@ -1,25 +1,23 @@
 package entity;
 
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.PrimaryKeyJoinColumn;
 import jakarta.persistence.Table;
 
 @Entity
 @Table(name = "laptops")
-@PrimaryKeyJoinColumn(name = "productId")
+@PrimaryKeyJoinColumn(name = "id")
 public class Laptop extends Product {
+    @Column(name = "screen_size")
     private Double screenSize;
+    @Column(name = "processor")
     private String processor;
+    @Column(name = "ram_and_storage")
     private String ramAndStorage;
 
     public Laptop() {
-    }
-
-    public Laptop(Double screenSize, String processor, String ramAndStorage) {
-        this.screenSize = screenSize;
-        this.processor = processor;
-        this.ramAndStorage = ramAndStorage;
     }
 
     public Laptop(String productId, String name, Integer quantity, Integer warranty, String productType, String productBrand, Double screenSize, String processor, String ramAndStorage) {
@@ -29,8 +27,8 @@ public class Laptop extends Product {
         this.ramAndStorage = ramAndStorage;
     }
 
-    public Double getScreenSize(Double screenSize) {
-        return this.screenSize;
+    public Double getScreenSize() {
+        return screenSize;
     }
 
     public void setScreenSize(Double screenSize) {
@@ -51,5 +49,14 @@ public class Laptop extends Product {
 
     public void setRamAndStorage(String ramAndStorage) {
         this.ramAndStorage = ramAndStorage;
+    }
+
+    @Override
+    public String toString() {
+        return "Laptop{" +
+                "screenSize=" + screenSize +
+                ", processor='" + processor + '\'' +
+                ", ramAndStorage='" + ramAndStorage + '\'' +
+                '}';
     }
 }

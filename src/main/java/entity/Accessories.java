@@ -1,16 +1,20 @@
 package entity;
 
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.PrimaryKeyJoinColumn;
 import jakarta.persistence.Table;
 
 @Entity
 @Table(name = "accessories")
-@PrimaryKeyJoinColumn(name = "productId")
+@PrimaryKeyJoinColumn(name = "id")
 public class Accessories extends Product {
+    @Column(name = "connector_type")
     private String connectorType;
+    @Column(name = "ports")
     private Integer portCount;
+    @Column(name = "compatibility_with")
     private String compatibleWith;
 
     public Accessories() {

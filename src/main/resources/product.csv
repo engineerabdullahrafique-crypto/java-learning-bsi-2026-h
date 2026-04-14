@@ -1,0 +1,3 @@
+productId,name,brand,price,quantity,warrantyYears,productType,screenSize,processor,ramAndStorage,batteryCapacity,cameraMP,connectorType,portCount,compatibleWith,isDefective
+P001,ProBook 450 G9,HP,899.99,15,2,LAPTOP,15.6,Intel i5-1235U,8GB/512GB,,,,,false
+P001,MacBook Air M2,Apple,1199.00,8,1,LAPTOP,13.6,Apple M2,16GB/256GB,,,,,false
