@@ -1,6 +1,7 @@
 import controller.AccessoriesController;
 import controller.LaptopController;
 import controller.PhoneController;
+import service.CsvService;
 
 import java.util.Scanner;
 
@@ -11,6 +12,7 @@ public class Main {
     private static LaptopController laptopController = new LaptopController();
     private static PhoneController phoneController = new PhoneController();
     private static AccessoriesController accessoriesController = new AccessoriesController();
+    private static CsvService csvService = new CsvService();
 
     public static void main(String[] args) {
 
@@ -45,6 +47,22 @@ public class Main {
                     System.out.println("Invalid choice!");
             }
         }
+    }
+
+    private static void loadCSV() {
+
+        System.out.println("\n--- CSV Loader ---");
+
+        System.out.print("Enter CSV file name (inside resources): ");
+        String fileName = scanner.nextLine();
+
+        if (fileName.isBlank()) {
+            fileName = "product.csv";
+        }
+
+        csvService.loadCsvFromResources(fileName);
+
+        System.out.println("CSV loading started...");
     }
 
     private static void laptopMenu() {
@@ -153,9 +171,5 @@ public class Main {
                     System.out.println("Invalid choice!");
             }
         }
-    }
-
-    private static void loadCSV() {
-        System.out.println("CSV Loading feature coming soon...");
     }
 }
