@@ -2,6 +2,7 @@ package controller;
 
 import dto.PhoneDto;
 import dto.ProductDto;
+import inputvalidation.BooleanInputValidation;
 import inputvalidation.NumberInputValidation;
 import inputvalidation.ProductIdValidation;
 import service.PhoneService;
@@ -34,6 +35,10 @@ public class PhoneController {
         phoneDto.getProductDto().setProductId(id);
         System.out.println("Enter Product Name");
         phoneDto.getProductDto().setName(scanner.nextLine());
+        Double price = NumberInputValidation.getValidDouble("Enter Product Price: ");
+        phoneDto.getProductDto().setPrice(price);
+        Boolean status = BooleanInputValidation.getValidBoolean("Enter Defective Status In TRUE/FALSE: ");
+        phoneDto.getProductDto().setDefective(status);
         Integer quantity = NumberInputValidation.getValidInteger("Enter Product Quantity: ");
         phoneDto.getProductDto().setQuantity(quantity);
         Integer warranty = NumberInputValidation.getValidInteger("Enter Warranty Years: ");
@@ -64,6 +69,10 @@ public class PhoneController {
         PhoneDto phoneDto = new PhoneDto();
         System.out.println("Enter New Product Name:");
         phoneDto.getProductDto().setName(scanner.nextLine());
+        Double price = NumberInputValidation.getValidDouble("Enter New Price: ");
+        phoneDto.getProductDto().setPrice(price);
+        Boolean status = BooleanInputValidation.getValidBoolean("Enter Defective Status In TRUE/FALSE: ");
+        phoneDto.getProductDto().setDefective(status);
         int quantity = NumberInputValidation.getValidInt("Enter New Quantity: ");
         phoneDto.getProductDto().setQuantity(quantity);
         int warranty = NumberInputValidation.getValidInt("Enter New Warranty: ");

@@ -15,6 +15,8 @@ public abstract class Product {
     private String productId;
     @Column(name = "product_name")
     private String name;
+    @Column(name = "price")
+    private Double price;
     @Column(name = "quantity", nullable = false)
     private Integer quantity;
     @Column(name = "warranty", nullable = false)
@@ -23,17 +25,41 @@ public abstract class Product {
     private String productType;
     @Column(name = "brand")
     private String productBrand;
+    @Column(name = "is_defective")
+    private Boolean isDefective;
 
     public Product() {
     }
 
-    public Product(String productId, String name, Integer quantity, Integer warranty, String productType, String productBrand) {
+    public Product(String productId, String name, Double price, Integer quantity, Integer warranty, String productType, String productBrand, boolean isDefective) {
         this.productId = productId;
         this.name = name;
+        this.price = price;
         this.quantity = quantity;
         this.warranty = warranty;
         this.productType = productType;
         this.productBrand = productBrand;
+        this.isDefective = isDefective;
+    }
+
+    public Boolean getDefective() {
+        return isDefective;
+    }
+
+    public void setDefective(Boolean defective) {
+        isDefective = defective;
+    }
+
+    public boolean isDefective() {
+        return isDefective;
+    }
+
+    public Double getPrice() {
+        return price;
+    }
+
+    public void setPrice(Double price) {
+        this.price = price;
     }
 
     public Long getId() {
@@ -92,16 +118,22 @@ public abstract class Product {
         this.productBrand = productBrand;
     }
 
+    public void setDefective(boolean defective) {
+        isDefective = defective;
+    }
+
     @Override
     public String toString() {
         return "Product{" +
                 "id=" + id +
                 ", productId='" + productId + '\'' +
                 ", name='" + name + '\'' +
+                ", price=" + price +
                 ", quantity=" + quantity +
                 ", warranty=" + warranty +
                 ", productType='" + productType + '\'' +
                 ", productBrand='" + productBrand + '\'' +
+                ", isDefective=" + isDefective +
                 '}';
     }
 }

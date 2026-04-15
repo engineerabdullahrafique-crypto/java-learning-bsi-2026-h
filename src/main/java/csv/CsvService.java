@@ -1,6 +1,7 @@
 package csv;
 
 import dto.ProductDto;
+import dto.ProductDtoCsv;
 import service.ProductService;
 import service.ProductServiceImpl;
 
@@ -41,8 +42,8 @@ public class CsvService {
         System.out.println("\n===== RESULT =====");
         System.out.println("Valid Products: " + result.getValidList().size());
         System.out.println("Defective Products: " + result.getDefectiveList().size());
-        for (ProductDto dto : result.getValidList()) {
-            productService.saveFromCsv(dto);
+        for (ProductDtoCsv productDtoCsv : result.getValidList()) {
+            productService.saveFromCsv(productDtoCsv);
         }
     }
 }

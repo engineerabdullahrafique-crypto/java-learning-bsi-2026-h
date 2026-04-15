@@ -20,8 +20,8 @@ public class Laptop extends Product {
     public Laptop() {
     }
 
-    public Laptop(String productId, String name, Integer quantity, Integer warranty, String productType, String productBrand, Double screenSize, String processor, String ramAndStorage) {
-        super(productId, name, quantity, warranty, productType, productBrand);
+    public Laptop(String productId, String name, Double price, Integer quantity, Integer warranty, String productType, String productBrand, boolean isDefective, Double screenSize, String processor, String ramAndStorage) {
+        super(productId, name, price, quantity, warranty, productType, productBrand, isDefective);
         this.screenSize = screenSize;
         this.processor = processor;
         this.ramAndStorage = ramAndStorage;

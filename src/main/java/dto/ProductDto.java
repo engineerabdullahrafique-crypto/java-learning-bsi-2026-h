@@ -4,21 +4,42 @@ public class ProductDto {
     private Long id;
     private String productId;
     private String name;
+    private Double price;
     private Integer quantity;
     private Integer warranty;
     private String productType;
     private String productBrand;
+    private Boolean isDefective;
 
     public ProductDto() {
     }
 
-    public ProductDto(String productId, String name, Integer quantity, Integer warranty, String productType, String productBrand) {
+    public ProductDto(Long id, String productId, String name, Double price, Integer quantity, Integer warranty, String productType, String productBrand, Boolean isDefective) {
+        this.id = id;
         this.productId = productId;
         this.name = name;
+        this.price = price;
         this.quantity = quantity;
         this.warranty = warranty;
         this.productType = productType;
         this.productBrand = productBrand;
+        this.isDefective = isDefective;
+    }
+
+    public Boolean getDefective() {
+        return isDefective;
+    }
+
+    public void setDefective(Boolean defective) {
+        isDefective = defective;
+    }
+
+    public Double getPrice() {
+        return price;
+    }
+
+    public void setPrice(Double price) {
+        this.price = price;
     }
 
     public Long getId() {
@@ -83,10 +104,12 @@ public class ProductDto {
                 "id=" + id +
                 ", productId='" + productId + '\'' +
                 ", name='" + name + '\'' +
+                ", price=" + price +
                 ", quantity=" + quantity +
                 ", warranty=" + warranty +
                 ", productType='" + productType + '\'' +
                 ", productBrand='" + productBrand + '\'' +
+                ", isDefective=" + isDefective +
                 '}';
     }
 }

@@ -14,6 +14,8 @@ public class LaptopServiceImpl implements LaptopService {
     public void add(LaptopDto laptopDto) {
 
         Laptop laptop = new Laptop();
+        laptop.setPrice(laptopDto.getProductDto().getPrice());
+        laptop.setDefective(laptopDto.getProductDto().getDefective());
         laptop.setScreenSize(laptopDto.getScreenSize());
         laptop.setRamAndStorage(laptopDto.getRamAndStorage());
         laptop.setProcessor(laptopDto.getProcessor());
@@ -37,6 +39,8 @@ public class LaptopServiceImpl implements LaptopService {
         Laptop laptop = new Laptop();
         ProductDto productDto = laptopDto.getProductDto();
         laptop.setName(productDto.getName());
+        laptop.setDefective(laptopDto.getProductDto().getDefective());
+        laptop.setPrice(laptopDto.getProductDto().getPrice());
         laptop.setProductBrand(productDto.getProductBrand());
         laptop.setQuantity(productDto.getQuantity());
         laptop.setWarranty(productDto.getWarranty());

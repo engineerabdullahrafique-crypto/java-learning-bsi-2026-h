@@ -9,6 +9,7 @@ import dao.LaptopDao;
 import dao.PhoneDao;
 import dao.ProductDao;
 import dto.ProductDto;
+import dto.ProductDtoCsv;
 import entity.Accessories;
 import entity.Laptop;
 import entity.Phone;
@@ -36,6 +37,7 @@ public class ProductServiceImpl implements ProductService {
         productDto.setQuantity(product.getQuantity());
         productDto.setWarranty(product.getWarranty());
         productDto.setProductType(product.getProductType());
+        productDto.setPrice(productDto.getPrice());
         return productDto;
     }
 
@@ -57,6 +59,7 @@ public class ProductServiceImpl implements ProductService {
             dto.setProductType(product.getProductType());
             dto.setProductBrand(product.getProductBrand());
             dto.setName(product.getName());
+            dto.setPrice(product.getPrice());
             dto.setQuantity(product.getQuantity());
             dto.setWarranty(product.getWarranty());
             productDtoList.add(dto);
@@ -91,44 +94,62 @@ public class ProductServiceImpl implements ProductService {
     }
 
     @Override
-    public void saveFromCsv(ProductDto productDto) {
+    public void saveFromCsv(ProductDtoCsv productDtoCsv) {
 
-        String type = productDto.getProductType();
+        String type = productDtoCsv.getProductType();
 
         if (type.equalsIgnoreCase("LAPTOP")) {
 
             Laptop laptop = new Laptop();
-            laptop.setProductId(productDto.getProductId());
-            laptop.setName(productDto.getName());
-            laptop.setQuantity(productDto.getQuantity());
-            laptop.setWarranty(productDto.getWarranty());
+            laptop.setProductId(productDtoCsv.getProductId());
+            laptop.setName(productDtoCsv.getName());
+            laptop.setPrice(productDtoCsv.getPrice());
+            laptop.setDefective(productDtoCsv.getDefective());
+            laptop.setQuantity(productDtoCsv.getQuantity());
+            laptop.setWarranty(productDtoCsv.getWarranty());
+            laptop.setProductBrand(productDtoCsv.getProductBrand());
             laptop.setProductType("LAPTOP");
-
+            laptop.setRamAndStorage(productDtoCsv.getRamAndStorage());
+            laptop.setProcessor(productDtoCsv.getProcessor());
+            laptop.setScreenSize(productDtoCsv.getScreenSizeLaptop());
             laptopDao.insert(laptop);
 
         } else if (type.equalsIgnoreCase("PHONE")) {
 
             Phone phone = new Phone();
-            phone.setProductId(productDto.getProductId());
-            phone.setName(productDto.getName());
-            phone.setQuantity(productDto.getQuantity());
-            phone.setWarranty(productDto.getWarranty());
+            phone.setProductId(productDtoCsv.getProductId());
+            phone.setName(productDtoCsv.getName());
+            phone.setPrice(productDtoCsv.getPrice());
+            phone.setDefective(productDtoCsv.getDefective());
+            phone.setQuantity(productDtoCsv.getQuantity());
+            phone.setWarranty(productDtoCsv.getWarranty());
+            phone.setProductType(productDtoCsv.getProductType());
+            phone.setProductBrand(productDtoCsv.getProductBrand());
             phone.setProductType("PHONE");
-
+            phone.setCameraMP(productDtoCsv.getCameraMP());
+            phone.setBatteryCapacity(productDtoCsv.getBatteryCapacity());
+            phone.setScreenSize(productDtoCsv.getScreenSizeMobile());
             phoneDao.insert(phone);
 
         } else if (type.equalsIgnoreCase("ACCESSORY")) {
 
-            Accessories acc = new Accessories();
-            acc.setProductId(productDto.getProductId());
-            acc.setName(productDto.getName());
-            acc.setQuantity(productDto.getQuantity());
-            acc.setWarranty(productDto.getWarranty());
-            acc.setProductType("ACCESSORY");
+            Accessories accessories = new Accessories();
+            accessories.setProductId(productDtoCsv.getProductId());
+            accessories.setName(productDtoCsv.getName());
+            accessories.setPrice(productDtoCsv.getPrice());
+            accessories.setDefective(productDtoCsv.getDefective());
+            accessories.setQuantity(productDtoCsv.getQuantity());
+            accessories.setWarranty(productDtoCsv.getWarranty());
+            accessories.setProductType(productDtoCsv.getProductType());
+            accessories.setProductBrand(productDtoCsv.getProductBrand());
+            accessories.setProductType("ACCESSORY");
+            accessories.setConnectorType(productDtoCsv.getConnectorType());
+            accessories.setPortCount(productDtoCsv.getPortCount());
+            accessories.setCompatibleWith(productDtoCsv.getCompatibleWith());
+            accessoriesDao.insert(accessories);
 
-            accessoriesDao.insert(acc);
         }
 
-        System.out.println("Saved: " + productDto.getProductId());
+        System.out.println("Saved: " + productDtoCsv.getProductId());
     }
 }

@@ -1,6 +1,7 @@
 package service;
 
 import dto.ProductDto;
+import dto.ProductDtoCsv;
 import entity.Product;
 
 import java.util.List;
@@ -15,6 +16,6 @@ public interface ProductService {
 
     ProductDto searchByProductId(String id);
 
-    void saveFromCsv(ProductDto productDto);
+    void saveFromCsv(ProductDtoCsv productDtoCsv);
 
 }

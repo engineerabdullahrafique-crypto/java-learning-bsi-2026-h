@@ -14,6 +14,8 @@ public class PhoneServiceImpl implements PhoneService{
     public void add(PhoneDto phoneDto) {
         Phone phone = new Phone();
         phone.setName(phoneDto.getProductDto().getName());
+        phone.setPrice(phoneDto.getProductDto().getPrice());
+        phone.setDefective(phoneDto.getProductDto().getDefective());
         phone.setProductBrand(phoneDto.getProductDto().getProductBrand());
         phone.setProductType(phoneDto.getProductDto().getProductType());
         phone.setQuantity(phoneDto.getProductDto().getQuantity());
@@ -36,6 +38,8 @@ public class PhoneServiceImpl implements PhoneService{
         }
         Phone phone = new Phone();
         phone.setName(phoneDto.getProductDto().getName());
+        phone.setPrice(phoneDto.getProductDto().getPrice());
+        phone.setDefective(phoneDto.getProductDto().getDefective());
         phone.setProductBrand(phoneDto.getProductDto().getProductBrand());
         phone.setProductType(phoneDto.getProductDto().getProductType());
         phone.setQuantity(phoneDto.getProductDto().getQuantity());

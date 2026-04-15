@@ -2,6 +2,7 @@ package controller;
 
 import dto.LaptopDto;
 import dto.ProductDto;
+import inputvalidation.BooleanInputValidation;
 import inputvalidation.ProductIdValidation;
 import service.LaptopService;
 import service.LaptopServiceImpl;
@@ -34,6 +35,10 @@ public class LaptopController {
         laptopDto.getProductDto().setProductId(id);
         System.out.println("Enter Product Name");
         laptopDto.getProductDto().setName(scanner.nextLine());
+        Double pricce = NumberInputValidation.getValidDouble("Enter Price: ");
+        laptopDto.getProductDto().setPrice(pricce);
+        Boolean status = BooleanInputValidation.getValidBoolean("Enter Defective Status In TRUE/FALSE: ");
+        laptopDto.getProductDto().setDefective(status);
         Integer quantity = NumberInputValidation.getValidInteger("Enter Product Quantity: ");
         laptopDto.getProductDto().setQuantity(quantity);
         Integer warranty = NumberInputValidation.getValidInteger("Enter Warranty Years: ");
@@ -67,6 +72,10 @@ public class LaptopController {
         LaptopDto laptopDto = new LaptopDto();
         System.out.println("Enter New Product Name:");
         laptopDto.getProductDto().setName(scanner.nextLine());
+        Double pricce = NumberInputValidation.getValidDouble("Enter New Price: ");
+        laptopDto.getProductDto().setPrice(pricce);
+        Boolean status = BooleanInputValidation.getValidBoolean("Enter Defective Status In TRUE/FALSE: ");
+        laptopDto.getProductDto().setDefective(status);
         int quantity = NumberInputValidation.getValidInt("Enter New Quantity: ");
         laptopDto.getProductDto().setQuantity(quantity);
         int warranty = NumberInputValidation.getValidInt("Enter New Warranty: ");

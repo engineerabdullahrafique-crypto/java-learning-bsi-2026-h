@@ -19,8 +19,8 @@ public class Phone extends Product {
     public Phone() {
     }
 
-    public Phone(String productId, String name, Integer quantity, Integer warranty, String productType, String productBrand, Double screenSize, Integer batteryCapacity, Integer cameraMP) {
-        super(productId, name, quantity, warranty, productType, productBrand);
+    public Phone(String productId, String name, Double price, Integer quantity, Integer warranty, String productType, String productBrand, boolean isDefective, Double screenSize, Integer batteryCapacity, Integer cameraMP) {
+        super(productId, name, price, quantity, warranty, productType, productBrand, isDefective);
         this.screenSize = screenSize;
         this.batteryCapacity = batteryCapacity;
         this.cameraMP = cameraMP;
