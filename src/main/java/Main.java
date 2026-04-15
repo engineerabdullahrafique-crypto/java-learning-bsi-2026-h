@@ -1,6 +1,9 @@
 import controller.AccessoriesController;
 import controller.LaptopController;
 import controller.PhoneController;
+import controller.UserController;
+import dto.UserDto;
+import enums.Role;
 import service.CsvService;
 
 import java.util.Scanner;
@@ -13,9 +16,45 @@ public class Main {
     private static PhoneController phoneController = new PhoneController();
     private static AccessoriesController accessoriesController = new AccessoriesController();
     private static CsvService csvService = new CsvService();
+    private static UserController userController = new UserController();
+    private static UserDto loggedInUser = null;
 
     public static void main(String[] args) {
 
+        while (true) {
+            if (loggedInUser == null) {
+                authMenu();
+            } else {
+                mainMenu();
+            }
+        }
+    }
+
+    private static void authMenu() {
+        System.out.println("\n===== AUTH SYSTEM =====");
+        System.out.println("1. Login");
+        System.out.println("2. Register");
+        System.out.println("3. Exit");
+        System.out.print("Enter choice: ");
+
+        int choice = Integer.parseInt(scanner.nextLine());
+
+        switch (choice) {
+            case 1:
+                loggedInUser = userController.login();
+                break;
+            case 2:
+                userController.register();
+                break;
+            case 3:
+                System.exit(0);
+                break;
+            default:
+                System.out.println("Invalid choice!");
+        }
+    }
+
+    private static void mainMenu() {
         while (true) {
             System.out.println("\n===== ELECTRONICS WAREHOUSE SYSTEM =====");
             System.out.println("1. Load Products from CSV");
@@ -29,8 +68,11 @@ public class Main {
 
             switch (choice) {
                 case 1:
-                    loadCSV();
-                    break;
+                    if (loggedInUser != null && loggedInUser.getRole() == Role.ADMIN) {
+                        loadCSV();
+                    } else {
+                        System.out.println("Access denied! ADMIN only.");
+                    }
                 case 2:
                     laptopMenu();
                     break;
@@ -43,6 +85,7 @@ public class Main {
                 case 5:
                     System.out.println("Exiting system...");
                     System.exit(0);
+                    break;
                 default:
                     System.out.println("Invalid choice!");
             }
@@ -50,7 +93,6 @@ public class Main {
     }
 
     private static void loadCSV() {
-
         System.out.println("\n--- CSV Loader ---");
 
         System.out.print("Enter CSV file name (inside resources): ");

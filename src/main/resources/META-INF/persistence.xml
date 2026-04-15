@@ -6,6 +6,7 @@
         <class>entity.Phone</class>
         <class>entity.Laptop</class>
         <class>entity.Accessories</class>
+        <class>entity.User</class>
 
         <properties>
 
