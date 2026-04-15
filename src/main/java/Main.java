@@ -4,7 +4,7 @@ import controller.PhoneController;
 import controller.UserController;
 import dto.UserDto;
 import enums.Role;
-import service.CsvService;
+import csv.CsvService;
 
 import java.util.Scanner;
 
@@ -102,8 +102,7 @@ public class Main {
             fileName = "product.csv";
         }
 
-        csvService.loadCsvFromResources(fileName);
-
+        csvService.processCsv(fileName);
         System.out.println("CSV loading started...");
     }
 

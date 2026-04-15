@@ -1,6 +1,7 @@
 package service;
 
 import dto.AccessoriesDto;
+import dto.ProductDto;
 
 public interface AccessoriesService {
 

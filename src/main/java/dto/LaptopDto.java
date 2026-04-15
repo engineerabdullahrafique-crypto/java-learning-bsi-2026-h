@@ -4,7 +4,7 @@ public class LaptopDto {
     private Double screenSize;
     private String processor;
     private String ramAndStorage;
-    private ProductDto productDto = new ProductDto();;
+    private ProductDto productDto = new ProductDto();
 
     public LaptopDto() {
     }

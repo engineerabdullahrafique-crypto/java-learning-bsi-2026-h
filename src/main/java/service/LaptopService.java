@@ -1,6 +1,7 @@
 package service;
 
 import dto.LaptopDto;
+import dto.ProductDto;
 
 public interface LaptopService {
 

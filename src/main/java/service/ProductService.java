@@ -15,4 +15,6 @@ public interface ProductService {
 
     ProductDto searchByProductId(String id);
 
+    void saveFromCsv(ProductDto productDto);
+
 }

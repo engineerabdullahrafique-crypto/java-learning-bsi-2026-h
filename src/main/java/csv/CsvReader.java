@@ -1,27 +1,42 @@
 package csv;
 
 import java.io.BufferedReader;
-import java.io.FileReader;
+import java.io.InputStream;
+import java.io.InputStreamReader;
 import java.util.ArrayList;
 import java.util.List;
 
 public class CsvReader {
 
-    public List<String[]> read(String filePath) {
-        List<String[]> rows = new ArrayList<>();
+    public List<String> read(String fileName) {
 
-        try (BufferedReader br = new BufferedReader(new FileReader(filePath))) {
+        List<String> rows = new ArrayList<>();
+
+        try {
+            InputStream is = getClass().getClassLoader().getResourceAsStream(fileName);
+
+            if (is == null) {
+                System.out.println("File not found!");
+                return rows;
+            }
+
+            BufferedReader reader = new BufferedReader(new InputStreamReader(is));
 
             String line;
-            br.readLine(); // skip header
+            boolean isHeader = true;
 
-            while ((line = br.readLine()) != null) {
-                String[] data = line.split(",");
-                rows.add(data);
+            while ((line = reader.readLine()) != null) {
+
+                if (isHeader) {
+                    isHeader = false;
+                    continue;
+                }
+
+                rows.add(line);
             }
 
         } catch (Exception e) {
-            System.out.println("Error reading CSV: " + e.getMessage());
+            e.printStackTrace();
         }
 
         return rows;
