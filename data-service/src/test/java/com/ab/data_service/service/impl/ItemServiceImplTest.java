@@ -1,7 +1,5 @@
 package com.ab.data_service.service.impl;
 
-import static org.junit.jupiter.api.Assertions.*;
-
 import com.ab.data_service.dto.ItemDto;
 import com.ab.data_service.entity.Item;
 import com.ab.data_service.exceptions.ResourceNotFoundException;
@@ -17,6 +15,7 @@ import java.util.List;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.ArgumentMatchers.anyList;
 import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
@@ -35,10 +34,12 @@ class ItemDataServiceImplTest {
     void getAllItems_shouldReturnList() {
         Item entity = new Item("1", 100L, "Red", 10.0, 1.0);
         ItemDto dto = new ItemDto("1", 100L, "Red", 10.0, 1.0);
+
         when(itemRepository.findAll()).thenReturn(List.of(entity));
         when(itemMapper.toDtoList(anyList())).thenReturn(List.of(dto));
 
         List<ItemDto> result = itemDataService.getAllItems();
+
         assertEquals(1, result.size());
     }
 
@@ -46,16 +47,19 @@ class ItemDataServiceImplTest {
     void getItemById_shouldReturnDto() {
         Item entity = new Item("1", 100L, "Red", 10.0, 1.0);
         ItemDto dto = new ItemDto("1", 100L, "Red", 10.0, 1.0);
+
         when(itemRepository.findById("1")).thenReturn(Optional.of(entity));
         when(itemMapper.toDto(entity)).thenReturn(dto);
 
         ItemDto result = itemDataService.getItemById("1");
+
         assertNotNull(result);
     }
 
     @Test
     void getItemById_notFound_shouldThrow() {
         when(itemRepository.findById("1")).thenReturn(Optional.empty());
+
         assertThrows(ResourceNotFoundException.class, () -> itemDataService.getItemById("1"));
     }
 
@@ -63,16 +67,19 @@ class ItemDataServiceImplTest {
     void getItemByUpc_shouldReturnDto() {
         Item entity = new Item("1", 100L, "Red", 10.0, 1.0);
         ItemDto dto = new ItemDto("1", 100L, "Red", 10.0, 1.0);
+
         when(itemRepository.findByUpc(100L)).thenReturn(Optional.of(entity));
         when(itemMapper.toDto(entity)).thenReturn(dto);
 
         ItemDto result = itemDataService.getItemByUpc(100L);
+
         assertNotNull(result);
     }
 
     @Test
     void getItemByUpc_notFound_shouldThrow() {
         when(itemRepository.findByUpc(100L)).thenReturn(Optional.empty());
+
         assertThrows(ResourceNotFoundException.class, () -> itemDataService.getItemByUpc(100L));
     }
 }

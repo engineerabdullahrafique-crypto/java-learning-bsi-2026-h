@@ -29,14 +29,11 @@ public class DataStoreClient {
 
     private <T> T extractData(ResponseEntity<ApiResponseDto> response, Class<T> dataType) {
         Object data = response.getBody().getData();
-        // ObjectMapper conversion is automatic if types match, but we'll cast safely.
         return dataType.cast(data);
     }
 
     private <T> T extractDataList(ResponseEntity<ApiResponseDto> response, ParameterizedTypeReference<T> typeRef) {
         Object data = response.getBody().getData();
-        // Since we receive a list, we can rely on Jackson deserialization.
-        // We return as-is; the caller's generic type will handle it.
         return (T) data;
     }
 

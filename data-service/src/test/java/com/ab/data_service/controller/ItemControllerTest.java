@@ -1,7 +1,5 @@
 package com.ab.data_service.controller;
 
-import static org.junit.jupiter.api.Assertions.*;
-
 import com.ab.data_service.dto.ItemDto;
 import com.ab.data_service.service.ItemService;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -32,6 +30,7 @@ class ItemDataControllerTest {
     @Test
     void getAllItems_shouldReturnList() throws Exception {
         ItemDto dto = new ItemDto("1", 100L, "Red", 10.0, 1.0);
+
         when(itemDataService.getAllItems()).thenReturn(List.of(dto));
 
         mockMvc.perform(get("/api/data/items"))
@@ -42,6 +41,7 @@ class ItemDataControllerTest {
     @Test
     void getItemById_shouldReturnItem() throws Exception {
         ItemDto dto = new ItemDto("1", 100L, "Red", 10.0, 1.0);
+
         when(itemDataService.getItemById("1")).thenReturn(dto);
 
         mockMvc.perform(get("/api/data/items/1"))
@@ -52,9 +52,11 @@ class ItemDataControllerTest {
     @Test
     void getItemByUpc_shouldReturnItem() throws Exception {
         ItemDto dto = new ItemDto("1", 100L, "Red", 10.0, 1.0);
+
         when(itemDataService.getItemByUpc(100L)).thenReturn(dto);
 
         mockMvc.perform(get("/api/data/items/upc/100"))
+                // Step 4: assertion
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.data.color").value("Red"));
     }
