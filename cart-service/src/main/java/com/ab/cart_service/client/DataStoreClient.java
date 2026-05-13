@@ -22,7 +22,7 @@ public class DataStoreClient {
     private final String baseUrl;
 
     public DataStoreClient(RestTemplate restTemplate,
-                           @Value("${dataservice.base-url}") String baseUrl) {
+                           @Value("${data-service.base-url}") String baseUrl) {
         this.restTemplate = restTemplate;
         this.baseUrl = baseUrl;
     }
